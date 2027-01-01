@@ -1,6 +1,7 @@
 package dev.ddapa.rpg.permissions.command;
 
 import com.mojang.brigadier.Command;
+import dev.ddapa.rpg.permissions.config.RpgPermissionsConfig;
 import net.minecraft.commands.Commands;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.GameType;
@@ -13,7 +14,8 @@ public final class RpgGameModeCommands {
         event.getDispatcher().register(
             Commands.literal("rpg")
                 .then(Commands.literal("gm")
-                    .requires(source -> source.hasPermission(2))
+                    .requires(source -> source.getEntity() instanceof ServerPlayer player
+                        && RpgPermissionsConfig.isAdminOrOwner(player.getGameProfile().getName()))
                     .then(Commands.literal("survival")
                         .executes(context -> changeMode(context.getSource().getPlayerOrException(), GameType.SURVIVAL)))
                     .then(Commands.literal("creative")
@@ -23,7 +25,8 @@ public final class RpgGameModeCommands {
 
         event.getDispatcher().register(
             Commands.literal("gm")
-                .requires(source -> source.hasPermission(2))
+                .requires(source -> source.getEntity() instanceof ServerPlayer player
+                    && RpgPermissionsConfig.isAdminOrOwner(player.getGameProfile().getName()))
                 .then(Commands.literal("s")
                     .executes(context -> changeMode(context.getSource().getPlayerOrException(), GameType.SURVIVAL)))
                 .then(Commands.literal("c")
