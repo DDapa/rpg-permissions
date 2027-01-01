@@ -1,0 +1,26 @@
+modLoader="javafml"
+loaderVersion="[40,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="rpg_permissions"
+version="${file.jarVersion}"
+displayName="RPG Permissions"
+authors="DDapa"
+description='''
+Role and permission management for SoulProgress.
+'''
+
+[[dependencies.rpg_permissions]]
+modId="forge"
+mandatory=true
+versionRange="[40.3.12,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.rpg_permissions]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.18.2,1.19)"
+ordering="NONE"
+side="BOTH"

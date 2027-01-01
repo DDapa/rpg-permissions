@@ -1,18 +1,40 @@
 # RPG Permissions
 
-Permission and role management for the SoulProgress RPG server.
+Role and permission configuration for the SoulProgress server.
 
 ## Target
 - Minecraft 1.18.2
 - Forge 40.3.12
 - Java 17
 
-The initial implementation provides server-side administrative game-mode commands. Only operators with permission level 2 or higher (Admin/Owner) may use them.
+## Player roles
+
+On the first server start, Forge creates `config/rpg-permissions.toml`.
+Add player nicknames to the lists under `[roles]`, then restart the server.
+
+- `player`: regular players (default role when a nickname is not listed elsewhere)
+- `moderator`: moderators
+- `admin`: administrators
+- `owner`: server owners
+
+Nickname matching is case-insensitive. Keep each nickname in only one list.
+
+Example:
+
+```toml
+[roles]
+player = ["Steve", "Alex"]
+moderator = ["ModeratorNick"]
+admin = ["AdminNick"]
+owner = ["DDapa"]
+```
 
 ## Commands
+
+Only players listed under `admin` or `owner` can use:
 - `/rpg gm survival`
 - `/rpg gm creative`
 - `/gm s`
 - `/gm c`
 
-The short aliases use the same permission checks as the full commands.
+All checks are performed server-side.
